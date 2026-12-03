@@ -1,0 +1,28 @@
+__pycache__/
+*.pyc
+logs/
+
+# private / local-only
+HANDOVER.md
+tools/
+android_setup.log
+android_setup.ps1
+*.pem
+
+# backups and scratch
+*.bak-*
+extension.bak-*/
+vision/templates/_dupes/
+
+# msix prototype output
+msix-proto/build/
+msix-proto/logs/
+
+# android build output
+android/.gradle/
+android/.kotlin/
+android/**/build/
+android/local.properties
+*.apk
+# logs
+*.log

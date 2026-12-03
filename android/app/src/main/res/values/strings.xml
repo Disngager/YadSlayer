@@ -1,0 +1,3 @@
+<resources>
+    <string name="service_desc">YAdSlayer watches the YouTube app for the Skip Ad button and presses it for you, and mutes ads until they can be skipped. It only reads the YouTube app.</string>
+</resources>

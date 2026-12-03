@@ -1,0 +1,8 @@
+{
+  "manifest_version": 3,
+  "name": "YAdSlayer NM Test",
+  "version": "0.1",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA0cvnFNzM17B+M2yzioZeEM1gMmX1ZzMAXMMIDpGDQU7nDFD7espYVkaJt+jLA8x9XYUdYfbZyOexTCEznAtYJs3VzaE7vOOh2u2aZUxOnre62qE1jM+BhsfVj1B/Z+AhxG9BSWdxRL+IdhygwZHManXOOWZvdH9qk0e2WAxNC1Tq9m9ARYhhsTsr5uymt92vjuXjckb0BxQWGmxwRo+Afxrhy4O3jQQJAhE4aLg2ydGP5se3tWlZy172KizsvzcJBMfXgrPklZSaRiX+Ot5uJo3GPOlE8vGnJDYzjxZ4BmMQQgmyj0UUa0s82XTjZTG9rYpvLCDvUwkj3lt5UB346QIDAQAB",
+  "permissions": ["nativeMessaging"],
+  "action": {"default_popup": "popup.html", "default_title": "YAdSlayer NM Test"}
+}

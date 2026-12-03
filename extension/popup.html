@@ -3,46 +3,50 @@
 <head>
 <meta charset="UTF-8">
 <style>
-  *{box-sizing:border-box;margin:0;padding:0;}
-  body{
-    width:220px;background:#080808;color:#aaa;
-    font-family:'Courier New',monospace;padding:16px;
-  }
-  h1{color:#00ff88;font-size:18px;letter-spacing:.2em;margin-bottom:2px;}
-  .sub{font-size:9px;color:#2a2a2a;letter-spacing:.2em;margin-bottom:14px;}
-  .row{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
-  .label{font-size:10px;color:#444;}
-  .val{font-size:20px;color:#00ff88;font-weight:900;}
-  .status{display:flex;align-items:center;gap:8px;font-size:10px;color:#444;margin-bottom:12px;}
-  .dot{width:7px;height:7px;border-radius:50%;background:#00ff88;animation:p 1.5s infinite;flex-shrink:0;}
-  @keyframes p{0%,100%{opacity:1}50%{opacity:.2}}
-  hr{border:none;border-top:1px solid #1a1a1a;margin:10px 0;}
-  .note{font-size:9px;color:#222;line-height:1.7;}
-  .hl{color:#00ccff;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{width:240px;background:#0f0f0f;color:#f1f1f1;font:13px/1.4 Roboto,Segoe UI,Arial,sans-serif;padding:14px 16px}
+  .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+  h1{font-size:15px;font-weight:600}
+  .ver{font-size:11px;color:#717171}
+  .stat{background:#1f1f1f;border-radius:10px;padding:10px 12px;margin-bottom:12px}
+  .big{font-size:26px;font-weight:600}
+  .lbl{font-size:11px;color:#aaa}
+  .sm{font-size:11px;color:#717171;margin-top:4px}
+  .row{display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-top:1px solid #272727}
+  .row span{font-size:12px;color:#ddd}
+  .sw{position:relative;width:32px;height:18px;flex-shrink:0}
+  .sw input{display:none}
+  .sw i{position:absolute;inset:0;background:#3a3a3a;border-radius:9px;transition:.2s;cursor:pointer}
+  .sw i:after{content:'';position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#bbb;transition:.2s}
+  .sw input:checked+i{background:#3ea6ff}
+  .sw input:checked+i:after{left:16px;background:#fff}
+  .foot{font-size:10px;color:#555;margin-top:8px;display:flex;justify-content:space-between}
+  .foot a{color:#717171;text-decoration:none;cursor:pointer}.foot a:hover{color:#3ea6ff}
+  .coffee{background:#1f1f1f;border:1px solid #303030;border-radius:10px;padding:10px 12px;margin-bottom:12px}
+  .ct{font-size:12px;color:#ddd;margin-bottom:8px;line-height:1.45}
+  .btn{display:block;text-align:center;padding:7px;border-radius:16px;font-size:12px;font-weight:500;text-decoration:none;cursor:pointer}
+  .pri{background:#3ea6ff;color:#0f0f0f}
+  .cl{display:flex;justify-content:space-between;margin-top:7px}
+  .cl a{font-size:11px;color:#909090;cursor:pointer}.cl a:hover{color:#ddd}
 </style>
 </head>
 <body>
-  <h1>YAdSlayer</h1>
-  <div class="sub">EMPYREAN LABS · v1.0</div>
-  <div class="status"><div class="dot"></div>Active on YouTube</div>
-  <div class="row">
-    <span class="label">ADS SLAIN</span>
-    <span class="val" id="count">—</span>
+  <div class="top"><h1>YAdSlayer</h1><span class="ver" id="ver"></span></div>
+  <div class="stat">
+    <div class="lbl">Ads skipped</div>
+    <div class="big" id="count">-</div>
+    <div class="sm" id="saved"></div>
   </div>
-  <hr>
-  <div class="note">
-    HUD top-right on YouTube.<br>
-    Seek-to-end + 16x speed blast.<br>
-    <span class="hl">Fully automatic.</span>
+  <div class="coffee" id="coffee" hidden>
+    <div class="ct" id="coffeeMsg"></div>
+    <div class="cb">
+      <a class="btn pri" id="cSupport" target="_blank">&#9749; Buy me a coffee</a>
+    </div>
+    <div class="cl"><a id="cLater">Maybe later</a><a id="cNo">No thanks</a></div>
   </div>
-  <script>
-    chrome.tabs.query({active:true,currentWindow:true},function(tabs){
-      if(!tabs[0])return;
-      chrome.scripting.executeScript({
-        target:{tabId:tabs[0].id},
-        func:()=>{const e=document.getElementById('yad-n');return e?e.textContent:'0';}
-      },r=>{if(r&&r[0])document.getElementById('count').textContent=r[0].result||'0';});
-    });
-  </script>
+  <label class="row"><span>Skip notification in player</span><span class="sw"><input type="checkbox" id="toast"><i></i></span></label>
+  <label class="row"><span>Count on toolbar icon</span><span class="sw"><input type="checkbox" id="badge"><i></i></span></label>
+  <div class="foot"><span>EMPYREAN LABS</span><a id="support" target="_blank" hidden>&#9749; Support</a></div>
+  <script src="popup.js"></script>
 </body>
 </html>

@@ -3,7 +3,7 @@ title YAdSlayer Installer
 color 0A
 echo.
 echo  ============================================
-echo   YAdSlayer v1.0 - EMPYREAN LABS
+echo   YAdSlayer v1.2 - EMPYREAN LABS
 echo   Installer
 echo  ============================================
 echo.
@@ -22,7 +22,7 @@ echo  [+] Python found.
 
 REM ── Install Python deps ──────────────────────────────────────────────────
 echo  [*] Installing Python dependencies...
-python -m pip install pyautogui pytesseract pillow --quiet
+python -m pip install pyautogui pytesseract pillow opencv-python numpy --quiet
 echo  [+] Dependencies installed.
 
 REM ── Check Tesseract ──────────────────────────────────────────────────────
@@ -52,7 +52,7 @@ echo  ============================================
 echo   INSTALLATION COMPLETE
 echo  ============================================
 echo.
-echo  Run START_YADSLAYER.bat to launch vision engine
-echo  (optional - extension works without it)
+echo  Run START_VISION.bat to launch the click server + vision engine
+echo  (optional, but needed for trusted skip-button clicks)
 echo.
 pause
